@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stock Trend Predictor</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/dashboard.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>StockTrend</h2>
+
+    <a class="active">Dashboard</a>
+
+    <a>Prediction</a>
+
+    <a>Analysis</a>
+
+    <a>Indicators</a>
+
+    <a>News</a>
+
+    <a>Settings</a>
+
+</div>
+
+
+<div class="content">
+
+<div class="topbar">
+
+<h1>{{ company }}</h1>
+
+<form method="POST">
+
+<input
+type="text"
+name="stock"
+placeholder="Search Stock Symbol..."
+required>
+
+<button>
+
+Search
+
+</button>
+
+</form>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+
+<span>Current Price</span>
+
+<h2>${{ price }}</h2>
+
+</div>
+
+<div class="card">
+
+<span>Today's High</span>
+
+<h2>${{ high }}</h2>
+
+</div>
+
+<div class="card">
+
+<span>Today's Low</span>
+
+<h2>${{ low }}</h2>
+
+</div>
+
+<div class="card">
+
+<span>Volume</span>
+
+<h2>{{ volume }}</h2>
+
+</div>
+
+</div>
+
+
+<div class="chart">
+
+{{ graph|safe }}
+
+</div>
+
+
+<div class="bottom-grid">
+
+<div class="panel">
+
+<h3>AI Recommendation</h3>
+
+<h2>BUY</h2>
+
+<p>
+
+Confidence
+
+95%
+
+</p>
+
+</div>
+
+
+<div class="panel">
+
+<h3>Technical Indicators</h3>
+
+<p>RSI : --</p>
+
+<p>MACD : --</p>
+
+<p>SMA : --</p>
+
+<p>EMA : --</p>
+
+</div>
+
+
+<div class="panel">
+
+<h3>Company</h3>
+
+<p>{{ company }}</p>
+
+<p>Sector : Coming Soon</p>
+
+<p>Market Cap : Coming Soon</p>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
