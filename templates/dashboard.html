@@ -3,17 +3,17 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Stock Trend Predictor</title>
+    <title>Stock Trend Predictor</title>
 
-<link rel="stylesheet"
-href="{{ url_for('static',filename='css/dashboard.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
 
 </head>
 
@@ -21,139 +21,178 @@ rel="stylesheet">
 
 <div class="sidebar">
 
-    <h2>StockTrend</h2>
+    <div class="logo">
+        📈 StockTrend
+    </div>
 
-    <a class="active">Dashboard</a>
+    <ul>
 
-    <a>Prediction</a>
+        <li class="active"><a href="/dashboard">Dashboard</a></li>
 
-    <a>Analysis</a>
+        <li><a href="/prediction">Prediction</a></li>
 
-    <a>Indicators</a>
+        <li><a href="/analysis">Analysis</a></li>
 
-    <a>News</a>
+        <li><a href="/indicators">Indicators</a></li>
 
-    <a>Settings</a>
+        <li><a href="/news">News</a></li>
 
-</div>
+        <li><a href="/settings">Settings</a></li>
 
-
-<div class="content">
-
-<div class="topbar">
-
-<h1>{{ company }}</h1>
-
-<form method="POST">
-
-<input
-type="text"
-name="stock"
-placeholder="Search Stock Symbol..."
-required>
-
-<button>
-
-Search
-
-</button>
-
-</form>
+    </ul>
 
 </div>
 
+    <ul>
 
-<div class="cards">
+        <li class="active">Dashboard</li>
 
-<div class="card">
+        <li>Prediction</li>
 
-<span>Current Price</span>
+        <li>Analysis</li>
 
-<h2>${{ price }}</h2>
+        <li>Indicators</li>
 
-</div>
+        <li>News</li>
 
-<div class="card">
+        <li>Settings</li>
 
-<span>Today's High</span>
-
-<h2>${{ high }}</h2>
-
-</div>
-
-<div class="card">
-
-<span>Today's Low</span>
-
-<h2>${{ low }}</h2>
+    </ul>
 
 </div>
 
-<div class="card">
+<div class="main">
 
-<span>Volume</span>
+    <div class="header">
 
-<h2>{{ volume }}</h2>
+        <div>
 
-</div>
+            <h1>{{ company }}</h1>
 
-</div>
+            <p>{{ stock }}</p>
 
+        </div>
 
-<div class="chart">
+        <form method="POST">
 
-{{ graph|safe }}
+            <input
+                type="text"
+                name="stock"
+                placeholder="Search AAPL, TSLA, MSFT..."
+                required>
 
-</div>
+            <button type="submit">
 
+                Search
 
-<div class="bottom-grid">
+            </button>
 
-<div class="panel">
+        </form>
 
-<h3>AI Recommendation</h3>
-
-<h2>BUY</h2>
-
-<p>
-
-Confidence
-
-95%
-
-</p>
-
-</div>
+    </div>
 
 
-<div class="panel">
+    <div class="cards">
 
-<h3>Technical Indicators</h3>
+        <div class="card">
 
-<p>RSI : --</p>
+            <span>Current Price</span>
 
-<p>MACD : --</p>
+            <h2>${{ price }}</h2>
 
-<p>SMA : --</p>
+        </div>
 
-<p>EMA : --</p>
+        <div class="card">
 
-</div>
+            <span>Day High</span>
+
+            <h2>${{ high }}</h2>
+
+        </div>
+
+        <div class="card">
+
+            <span>Day Low</span>
+
+            <h2>${{ low }}</h2>
+
+        </div>
+
+        <div class="card">
+
+            <span>Volume</span>
+
+            <h2>{{ volume }}</h2>
+
+        </div>
+
+    </div>
 
 
-<div class="panel">
+    <div class="chart-card">
 
-<h3>Company</h3>
+        <div class="card-title">
 
-<p>{{ company }}</p>
+            Stock Price Chart
 
-<p>Sector : Coming Soon</p>
+        </div>
 
-<p>Market Cap : Coming Soon</p>
+        <div class="chart">
 
-</div>
+            {{ graph|safe }}
 
-</div>
+        </div>
+
+    </div>
+
+
+    <div class="bottom-grid">
+
+        <div class="info-card">
+
+            <h3>AI Recommendation</h3>
+
+            <h1 style="color:#22c55e;">BUY</h1>
+
+            <p>Confidence : 94%</p>
+
+            <small>
+                This section will be connected to the ML model later.
+            </small>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <h3>Technical Indicators</h3>
+
+            <p>RSI : --</p>
+
+            <p>MACD : --</p>
+
+            <p>SMA 20 : --</p>
+
+            <p>EMA 20 : --</p>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <h3>Company Details</h3>
+
+            <p><strong>Name :</strong> {{ company }}</p>
+
+            <p><strong>Symbol :</strong> {{ stock }}</p>
+
+            <p><strong>Sector :</strong> Coming Soon</p>
+
+            <p><strong>Market Cap :</strong> Coming Soon</p>
+
+        </div>
+
+    </div>
 
 </div>
 

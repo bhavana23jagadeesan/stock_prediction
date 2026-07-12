@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Company Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        📈 StockTrend
+    </div>
+
+    <ul>
+
+        <li><a href="/dashboard">Dashboard</a></li>
+
+        <li><a href="/prediction">Prediction</a></li>
+
+        <li class="active"><a href="/analysis">Analysis</a></li>
+
+        <li><a href="/indicators">Indicators</a></li>
+
+        <li><a href="/news">News</a></li>
+
+        <li><a href="/settings">Settings</a></li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+<h1>Company Analysis</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3>Company</h3>
+<h2>{{ company }}</h2>
+</div>
+
+<div class="card">
+<h3>Sector</h3>
+<h2>{{ sector }}</h2>
+</div>
+
+<div class="card">
+<h3>Industry</h3>
+<h2>{{ industry }}</h2>
+</div>
+
+<div class="card">
+<h3>Market Cap</h3>
+<h2>{{ market_cap }}</h2>
+</div>
+
+</div>
+
+<div class="chart-card">
+
+<h2>Business Summary</h2>
+
+<p style="line-height:30px;">
+
+{{ summary }}
+
+</p>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
