@@ -18,17 +18,15 @@
 
     <ul>
 
-        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="{{ url_for('dashboard', stock=stock) }}">Dashboard</a></li>
 
-        <li class="active"><a href="/prediction">Prediction</a></li>
+<li><a href="{{ url_for('prediction', stock=stock) }}">Prediction</a></li>
 
-        <li><a href="/analysis">Analysis</a></li>
+<li><a href="{{ url_for('analysis', stock=stock) }}">Analysis</a></li>
 
-        <li><a href="/indicators">Indicators</a></li>
+<li><a href="{{ url_for('indicators', stock=stock) }}">Indicators</a></li>
 
-        <li><a href="/news">News</a></li>
 
-        <li><a href="/settings">Settings</a></li>
 
     </ul>
 

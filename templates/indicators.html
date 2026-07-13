@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Indicators</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+          
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        📈 StockTrend
+    </div>
+
+    <ul>
+        <li><a href="{{ url_for('dashboard', stock=stock) }}">Dashboard</a></li>
+        <li><a href="{{ url_for('prediction', stock=stock) }}">Prediction</a></li>
+        <li><a href="{{ url_for('analysis', stock=stock) }}">Analysis</a></li>
+        <li class="active"><a href="{{ url_for('indicators', stock=stock) }}">Indicators</a></li>
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <h1>Technical Indicators</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <span>RSI</span>
+            <h2>{{ rsi }}</h2>
+        </div>
+
+        <div class="card">
+            <span>SMA 20</span>
+            <h2>{{ sma20 }}</h2>
+        </div>
+
+        <div class="card">
+            <span>EMA 20</span>
+            <h2>{{ ema20 }}</h2>
+        </div>
+
+        <div class="card">
+            <span>MACD</span>
+            <h2>{{ macd }}</h2>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

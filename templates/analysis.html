@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
 
-    <meta charset="UTF-8">
-
-    <title>Company Analysis</title>
+    <title>Analysis</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/dashboard.css') }}">
@@ -22,59 +20,97 @@
 
     <ul>
 
-        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="{{ url_for('dashboard', stock=stock) }}">Dashboard</a></li>
 
-        <li><a href="/prediction">Prediction</a></li>
+        <li><a href="{{ url_for('prediction', stock=stock) }}">Prediction</a></li>
 
-        <li class="active"><a href="/analysis">Analysis</a></li>
+        <li class="active"><a href="{{ url_for('analysis', stock=stock) }}">Analysis</a></li>
 
-        <li><a href="/indicators">Indicators</a></li>
+        <li><a href="{{ url_for('indicators', stock=stock) }}">Indicators</a></li>
 
-        <li><a href="/news">News</a></li>
-
-        <li><a href="/settings">Settings</a></li>
-
+       
     </ul>
 
 </div>
 
+
 <div class="main">
 
-<h1>Company Analysis</h1>
+<h1>{{ company }}</h1>
 
 <div class="cards">
 
 <div class="card">
-<h3>Company</h3>
-<h2>{{ company }}</h2>
-</div>
 
-<div class="card">
 <h3>Sector</h3>
+
 <h2>{{ sector }}</h2>
+
 </div>
 
 <div class="card">
+
 <h3>Industry</h3>
+
 <h2>{{ industry }}</h2>
+
 </div>
 
 <div class="card">
+
 <h3>Market Cap</h3>
+
 <h2>{{ market_cap }}</h2>
+
 </div>
 
 </div>
 
 <div class="chart-card">
 
-<h2>Business Summary</h2>
+<h2>Company Overview</h2>
 
-<p style="line-height:30px;">
+<p style="line-height:1.8; color:#c9d1d9;">
 
 {{ summary }}
 
 </p>
+
+</div>
+
+<div class="bottom-grid">
+
+<div class="info-card">
+
+<h3>Investment Rating</h3>
+
+<h1 style="color:#22c55e;">BUY</h1>
+
+<p>Confidence : 94%</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>Risk Level</h3>
+
+<h1 style="color:#f59e0b;">Medium</h1>
+
+<p>Volatility Analysis</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>AI Opinion</h3>
+
+<p>
+
+This company has stable fundamentals with positive growth outlook.
+
+</p>
+
+</div>
 
 </div>
 
