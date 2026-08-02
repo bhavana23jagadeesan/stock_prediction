@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">📈 StockTrend</div>
+
+    <ul>
+
+        <li><a href="{{ url_for('dashboard', stock=stock) }}">Dashboard</a></li>
+
+<li><a href="{{ url_for('prediction', stock=stock) }}">Prediction</a></li>
+
+<li><a href="{{ url_for('analysis', stock=stock) }}">Analysis</a></li>
+
+<li><a href="{{ url_for('indicators', stock=stock) }}">Indicators</a></li>
+
+
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <h1>AI Stock Prediction</h1>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <span>Current Price</span>
+
+            <h2>${{ current_price }}</h2>
+
+        </div>
+
+        <div class="card">
+
+            <span>Predicted Price</span>
+
+            <h2>${{ predicted_price }}</h2>
+
+        </div>
+
+        <div class="card">
+
+            <span>Recommendation</span>
+
+            <h2>{{ recommendation }}</h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

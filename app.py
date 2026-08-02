@@ -247,23 +247,18 @@ def indicators():
     except Exception as e:
         print(e)
 
-       return render_template(
-    "dashboard.html",
-    graph=graph,
-    company=company,
-    stock=stock,
-    price=round(current_price, 2),
-    high=round(high, 2),
-    low=round(low, 2),
-    volume=f"{volume:,}",
-    recommendation=recommendation,
-    confidence=confidence,
-    predicted_price=predicted_price
-)
+        return render_template(
+            "indicators.html",
+            stock=stock,
+            rsi="N/A",
+            sma20="N/A",
+            ema20="N/A",
+            macd="N/A"
         )
+
+
+
+
+
 if __name__ == "__main__":
     app.run(debug=True)
-
-
-
-    
